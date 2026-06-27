@@ -1,0 +1,14 @@
+Options -Indexes
+
+# Block all direct access to admin panel files except login
+<FilesMatch "^(?!login\.php).*\.php$">
+  <RequireAll>
+    Require all granted
+  </RequireAll>
+</FilesMatch>
+
+# Block access to config and includes directly
+<FilesMatch "(config\.php|db\.php|auth\.php|functions\.php)$">
+  Order allow,deny
+  Deny from all
+</FilesMatch>
